@@ -1,0 +1,15 @@
+# This file describes the network interfaces available on your system
+# For more information, see netplan(5).
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens4f0np0:
+      mtu: 9000
+      dhcp4: yes
+      dhcp-identifier: mac
+      dhcp4-overrides:
+        use-ntp: false
+    ens4f1np1:
+      dhcp4: no
+

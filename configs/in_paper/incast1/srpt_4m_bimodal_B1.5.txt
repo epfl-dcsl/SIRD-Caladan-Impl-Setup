@@ -1,0 +1,21 @@
+# Machine_idx send_rate (if 0 then server, if x then value will be what is specified in command line)
+
+# Specify default params (always specify first)
+protocol sird
+ivald fixed
+tgtd uni
+szd bimodal:8:500000:0.5
+load 0
+b 33
+sthr 11
+wnd 22
+rcverpolicy srpt
+samplelat 1
+wait 0
+
+# SERVERS = ["dcsl-06", "dcsl-07", "dcsl-09", "dcsl-10"]
+# Specify the behavior of each machine: "<m/l> <machine_idx> <inject_rate> <csv of wait> <csv of destinations> <samplelat> <szd>"
+m 0 1 x 3 x x
+m 1 50 x 3 x fixed:10000000
+m 2 50 x 3 x fixed:10000000
+m 3 0 x x x x

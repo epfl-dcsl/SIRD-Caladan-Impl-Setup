@@ -1,0 +1,25 @@
+# Machine_idx send_rate (if 0 then server, if x then value will be what is specified in command line)
+
+# Specify default params (always specify first)
+
+protocol sird
+ivald fixed
+tgtd uni
+szd fixed:5000000
+load 120
+b 33
+sthr 11
+wnd 22
+rcverpolicy srpt
+samplelat 0
+wait 0
+
+# IMPORTANT: IF YOU WANT TO SPECIFY WAIT TIMES, WRITE THEM IN ASCENDING ORDER (ALSO THE DESTINATIONS TEHY MAP TO)
+# CORRECT: m 0 x 3,4,9 1,2,3
+# WRONG: m 0 x 9,3,4 3,1,2
+# THE TIMES SPECIFIED ARE RELATIVE TO THE END OF WARMUP
+# Specify the behavior of each machine: "<m/l> <machine_idx> <inject_rate> <csv of wait> <csv of destinations> <samplelat> <szd>"
+m 0 0 x x x x
+m 1 x 0,7,14 0,2,3 x x
+m 2 0 x x x x
+m 3 0 x x x x
